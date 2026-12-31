@@ -21,7 +21,7 @@ from plugins.metadata.base import BaseMetadataProvider
 
 
 class HitomiMetadataProvider(BaseMetadataProvider):
-    id = "ym.hitomi_metadata"
+    id = "yume-script.hitomi_metadata"
     name = "Hitomi.la 메타데이터"
     is_searchable = True
 

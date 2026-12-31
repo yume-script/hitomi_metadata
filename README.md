@@ -21,24 +21,21 @@ BookOasis `BaseMetadataProvider` 계약과 `kyobobook.py`의 DB Gateway/표지 �
 
 `api_endpoints.md` §6의 `/api/webhook/scan`은 외부에서 라이브러리 재스캔을 요청하는 webhook입니다. 메타데이터 DB 저장 API가 아니며, 이번 플러그인의 `apply()`에서는 자동 호출하지 않습니다. 방금 업데이트한 정보를 스캐너가 다시 덮어쓰는 상황을 피하기 위해서입니다.
 
-선택 설정인 `DISPATCH_WEBHOOK_EVENT`는 `BaseMetadataProvider.dispatch_webhook()`을 통해 `plugin.ym.hitomi_metadata.metadata_applied` 표준 이벤트를 발행합니다. 이 기능은 BookOasis 코어의 웹훅 디스패처를 사용하며, API URL/관리자 로그인 정보를 요구하지 않습니다. 외부 수신처는 BookOasis의 표준 이벤트 웹훅 환경변수 설정으로 관리합니다.
+선택 설정인 `DISPATCH_WEBHOOK_EVENT`는 `BaseMetadataProvider.dispatch_webhook()`을 통해 `plugin.yume-script.hitomi_metadata.metadata_applied` 표준 이벤트를 발행합니다. 이 기능은 BookOasis 코어의 웹훅 디스패처를 사용하며, API URL/관리자 로그인 정보를 요구하지 않습니다. 외부 수신처는 BookOasis의 표준 이벤트 웹훅 환경변수 설정으로 관리합니다.
 
 ## 설치
 
 압축을 푼 뒤 다음 경로에 파일을 복사합니다.
 
 ```bash
-plugins/metadata/ym_hitomi_metadata/
+plugins/metadata/hitomi_metadata/
 ```
 
 예시:
 
 ```bash
 cd /root/docker/BookOasis_stable
-mkdir -p plugins/metadata/ym_hitomi_metadata
-unzip -o ym_hitomi_metadata_plugin.zip -d /tmp/ym_hitomi_install
-cp -a /tmp/ym_hitomi_install/ym_hitomi_metadata_plugin/. \
-  plugins/metadata/ym_hitomi_metadata/
+unzip -o hitomi_metadata.zip -d plugins/metadata/
 ```
 
 BookOasis 컨테이너를 재시작한 뒤 환경설정 > 플러그인 설정에서 **Hitomi.la 메타데이터**를 활성화합니다.
@@ -52,7 +49,7 @@ BookOasis 컨테이너를 재시작한 뒤 환경설정 > 플러그인 설정에
 | 페이지별 이미지 정보 포함 | 켜짐 | 이미지 파일별 정보와 썸네일 URL 반환 |
 | 표지 이미지 저장 | 켜짐 | 첫 번째 갤러리 썸네일을 BookOasis 표지 폴더에 WebP로 저장 |
 | Hitomi 태그를 장르에 적용 | 켜짐 | `books.genre` 컬럼이 있을 때 태그를 반영 |
-| 적용 완료 표준 웹훅 이벤트 발행 | 꺼짐 | `plugin.ym.hitomi_metadata.metadata_applied` 이벤트 발행 |
+| 적용 완료 표준 웹훅 이벤트 발행 | 꺼짐 | `plugin.yume-script.hitomi_metadata.metadata_applied` 이벤트 발행 |
 
 ## 검색 입력 예시
 
@@ -76,8 +73,9 @@ https://hitomi.la/reader/123456.html
 
 ## 개발 정보
 
-- Plugin ID: `ym.hitomi_metadata`
-- Version: `3.0.0`
+- Plugin ID: `yume-script.hitomi_metadata`
+- Version: `3.0.1`
+- Plugin folder/module: `hitomi_metadata`
 - Entry class: `HitomiMetadataProvider`
 - Dependencies: `requests`, `Pillow`
 - Apply: BookOasis DB Gateway direct update (no BookOasis API credentials)
